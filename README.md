@@ -202,23 +202,6 @@ contact notifications work without an SMTP server.
 
 ---
 
-## PostgreSQL
-
-Set the following in `.env` and rerun `python manage.py migrate`:
-
-```env
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=educonnect
-DB_USER=educonnect
-DB_PASSWORD=change-me
-DB_HOST=localhost
-DB_PORT=5432
-```
-
-`psycopg2-binary` is already listed in `requirements.txt`.
-
----
-
 ## Admin workflow
 
 - **Courses** — manage categories, courses, syllabus modules and learning
