@@ -1,0 +1,23 @@
+{% if messages %}
+<div class="toast-stack" aria-live="polite" aria-atomic="false">
+  {% for message in messages %}
+    <div class="toast toast-{{ message.tags|default:'info' }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}" data-toast>
+      <span class="toast-icon" aria-hidden="true">
+        {% if message.tags == 'success' %}
+          <i data-lucide="circle-check"></i>
+        {% elif message.tags == 'error' %}
+          <i data-lucide="circle-alert"></i>
+        {% elif message.tags == 'warning' %}
+          <i data-lucide="triangle-alert"></i>
+        {% else %}
+          <i data-lucide="info"></i>
+        {% endif %}
+      </span>
+      <p>{{ message }}</p>
+      <button type="button" class="toast-close" aria-label="Dismiss notification" data-toast-close>
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,24 @@
+{% load static %}
+<article class="faculty-card reveal">
+  <a class="faculty-photo" href="{{ faculty.get_absolute_url }}">
+    {% if faculty.photo %}
+      <img src="{{ faculty.photo.url }}" alt="Portrait of {{ faculty.name }}" loading="lazy" width="800" height="900">
+    {% else %}
+      <span class="faculty-placeholder">{{ faculty.initials }}</span>
+    {% endif %}
+    <span class="faculty-exp">{{ faculty.experience_years }}+ yrs experience</span>
+  </a>
+  <div class="faculty-card-body">
+    <p class="faculty-designation">{{ faculty.designation }}</p>
+    <h3><a href="{{ faculty.get_absolute_url }}">{{ faculty.name }}</a></h3>
+    <div class="specialty-tags">
+      {% for specialty in faculty.specialization_list|slice:":2" %}
+        <span>{{ specialty }}</span>
+      {% endfor %}
+    </div>
+    <a class="text-link" href="{{ faculty.get_absolute_url }}">
+      View profile
+      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</article>

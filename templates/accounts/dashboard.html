@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}Student dashboard · EduConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+  <div class="container account-layout">
+    {% include "partials/account_sidebar.html" with profile=profile %}
+
+    <div class="account-main">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-line"></span>My learning</span>
+          <h1>Welcome back, {{ profile.full_name|default:"student" }}.</h1>
+          <p>Here's a snapshot of your EduConnect journey.</p>
+        </div>
+        <a class="btn btn-outline" href="{% url 'accounts:profile_edit' %}"><i data-lucide="pencil" aria-hidden="true"></i>Edit profile</a>
+      </div>
+
+      <div class="dashboard-welcome">
+        <div class="dashboard-welcome-glow" aria-hidden="true"></div>
+        <div class="dashboard-welcome-copy">
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Your next step</span>
+          <h2>{% if selected_course %}You're exploring the right path.{% else %}Let's find your direction.{% endif %}</h2>
+          <p>{% if selected_course %}Keep building momentum — talk to our admissions team to confirm your seat in {{ selected_course.title }}.{% else %}Choose a course of interest in your profile, or explore our programmes and save the one that fits your goals.{% endif %}</p>
+          <div class="dashboard-welcome-actions">
+            {% if selected_course %}
+              <a class="btn btn-light" href="{{ selected_course.get_absolute_url }}">View programme <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+              <a class="btn btn-glass" href="{% url 'admissions:enquiry' %}?course={{ selected_course.slug }}">Enquire about admission</a>
+            {% else %}
+              <a class="btn btn-light" href="{% url 'courses:list' %}">Explore courses <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              <a class="btn btn-glass" href="{% url 'accounts:profile_edit' %}">Choose a course</a>
+            {% endif %}
+          </div>
+        </div>
+        <div class="completion-ring-wrap">
+          <div class="completion-ring" style="--progress: {{ completeness }}%">
+            <div class="completion-ring-inner"><strong>{{ completeness }}%</strong><span>complete</span></div>
+          </div>
+          <p>Profile completeness</p>
+          {% if completeness < 100 %}<a href="{% url 'accounts:profile_edit' %}">Complete profile <i data-lucide="arrow-right" aria-hidden="true"></i></a>{% endif %}
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="dashboard-card learning-path-card">
+          <div class="dashboard-card-head">
+            <div><span class="eyebrow"><span class="eyebrow-line"></span>Programme of interest</span><h2>Your learning path</h2></div>
+            <a class="text-link" href="{% url 'courses:list' %}">All courses</a>
+          </div>
+          {% if selected_course %}
+            <a class="learning-course" href="{{ selected_course.get_absolute_url }}">
+              <span class="learning-course-media">
+                {% if selected_course.image %}<img src="{{ selected_course.image.url }}" alt="">{% else %}<i data-lucide="book-open"></i>{% endif %}
+              </span>
+              <span class="learning-course-copy">
+                <small>{{ selected_course.category.name }} · {{ selected_course.get_level_display }}</small>
+                <strong>{{ selected_course.title }}</strong>
+                <span>{{ selected_course.short_description|truncatechars:100 }}</span>
+                <span class="learning-course-meta"><i data-lucide="clock" aria-hidden="true"></i>{{ selected_course.duration }} <i data-lucide="monitor" aria-hidden="true"></i>{{ selected_course.get_mode_display }}</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="learning-arrow" aria-hidden="true"></i>
+            </a>
+          {% else %}
+            <div class="dashboard-empty">
+              <span><i data-lucide="compass" aria-hidden="true"></i></span>
+              <h3>No programme selected yet</h3>
+              <p>Explore our courses and choose one that matches your ambition.</p>
+              <a class="btn btn-primary btn-sm" href="{% url 'courses:list' %}">Find a course</a>
+            </div>
+          {% endif %}
+        </section>
+
+        <section class="dashboard-card registration-card">
+          <div class="dashboard-card-head">
+            <div><span class="eyebrow"><span class="eyebrow-line"></span>Account</span><h2>Registration details</h2></div>
+          </div>
+          <dl class="detail-list">
+            <div><dt>Student ID</dt><dd>{{ profile.student_id }}</dd></div>
+            <div><dt>Email</dt><dd>{{ profile.user.email }}</dd></div>
+            <div><dt>Registered</dt><dd>{{ profile.user.date_joined|date:"j M Y" }}</dd></div>
+            <div><dt>Qualification</dt><dd>{{ profile.qualification|default:"Not added yet" }}</dd></div>
+            <div><dt>Updates</dt><dd>{% if profile.receive_updates %}Subscribed{% else %}Not subscribed{% endif %}</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="dashboard-card">
+        <div class="dashboard-card-head">
+          <div><span class="eyebrow"><span class="eyebrow-line"></span>For you</span><h2>Recommended courses</h2></div>
+          <a class="text-link" href="{% url 'courses:list' %}">Browse all <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="recommended-list">
+          {% for course in recommended_courses %}
+            <a class="recommended-row" href="{{ course.get_absolute_url }}">
+              <span class="recommended-image">
+                {% if course.image %}<img src="{{ course.image.url }}" alt="">{% else %}<i data-lucide="book-open"></i>{% endif %}
+              </span>
+              <span class="recommended-copy">
+                <small>{{ course.category.name }} · {{ course.get_level_display }}</small>
+                <strong>{{ course.title }}</strong>
+                <span>{{ course.duration }} · {{ course.get_mode_display }}</span>
+              </span>
+              <span class="recommended-fee">₹{{ course.fee|floatformat:0|intcomma }}</span>
+              <i data-lucide="arrow-right" class="recommended-arrow" aria-hidden="true"></i>
+            </a>
+          {% empty %}
+            <div class="dashboard-empty"><p>More course recommendations will appear here soon.</p></div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="dashboard-card-head">
+          <div><span class="eyebrow"><span class="eyebrow-line"></span>Enquiries</span><h2>Your recent enquiries</h2></div>
+          <a class="text-link" href="{% url 'admissions:enquiry' %}">New enquiry <i data-lucide="plus" aria-hidden="true"></i></a>
+        </div>
+        {% if enquiries %}
+          <div class="enquiry-list">
+            {% for enquiry in enquiries %}
+              <div class="enquiry-row">
+                <span class="enquiry-row-icon"><i data-lucide="message-square" aria-hidden="true"></i></span>
+                <div class="enquiry-row-main">
+                  <strong>{{ enquiry.course.title|default:"General admission enquiry" }}</strong>
+                  <span>{{ enquiry.reference }} · {{ enquiry.created_at|date:"j M Y" }}</span>
+                </div>
+                <span class="status-pill status-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="dashboard-empty dashboard-empty-inline">
+            <span><i data-lucide="messages-square" aria-hidden="true"></i></span>
+            <div><h3>No enquiries yet</h3><p>Have a question about a course? Our admissions team is ready to help.</p></div>
+            <a class="btn btn-primary btn-sm" href="{% url 'admissions:enquiry' %}">Make an enquiry</a>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

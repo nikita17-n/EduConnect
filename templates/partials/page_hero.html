@@ -1,0 +1,14 @@
+<section class="page-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ breadcrumb|default:page_title }}</span>
+    </nav>
+    <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>{{ kicker|default:"EduConnect" }}</span>
+    <h1>{{ hero_title|default:page_title }}</h1>
+    {% if hero_subtitle %}<p>{{ hero_subtitle }}</p>{% endif %}
+  </div>
+</section>

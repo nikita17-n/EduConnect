@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Faculty · EduConnect{% endblock %}
+{% block meta_description %}Meet EduConnect's faculty — experienced educators and industry practitioners in technology, data, design, marketing and business.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Faculty</span>
+    </nav>
+    <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Our faculty</span>
+    <h1>Mentors who make <br>the difference.</h1>
+    <p>Subject experts. Working professionals. People who know what it takes to succeed — and how to help you get there.</p>
+    <div class="page-hero-meta">
+      <span><i data-lucide="users" aria-hidden="true"></i>{{ faculty_members|length }} active faculty</span>
+      <span><i data-lucide="briefcase" aria-hidden="true"></i>Industry experience</span>
+      <span><i data-lucide="graduation-cap" aria-hidden="true"></i>Dedicated mentoring</span>
+    </div>
+  </div>
+</section>
+
+<section class="section faculty-listing">
+  <div class="container">
+    <div class="split-heading faculty-list-heading reveal">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-line"></span>Learn from practitioners</span>
+        <h2>Knowledge that comes <br>from doing the work.</h2>
+        <p>Every EduConnect mentor brings more than a syllabus. They bring context, judgement and a genuine commitment to your progress.</p>
+      </div>
+      <div class="faculty-heading-note">
+        <span class="faculty-heading-icon"><i data-lucide="messages-square" aria-hidden="true"></i></span>
+        <p>Get direct feedback in live sessions, project reviews and one-to-one mentor conversations.</p>
+      </div>
+    </div>
+
+    <div class="faculty-grid faculty-grid-listing">
+      {% for member in faculty_members %}
+        {% include "partials/faculty_card.html" with faculty=member %}
+      {% empty %}
+        <div class="empty-state">
+          <h3>Faculty profiles are being updated</h3>
+          <p>Our academic team will be listed here shortly. Please contact us for current faculty details.</p>
+          <a class="btn btn-primary" href="{% url 'core:contact' %}">Contact us</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="faculty-values-section">
+  <div class="container faculty-values-grid">
+    <article class="faculty-value reveal">
+      <span><i data-lucide="target" aria-hidden="true"></i></span>
+      <h2>Focused on practice</h2>
+      <p>Mentors teach through examples, exercises and feedback — not just slides.</p>
+    </article>
+    <article class="faculty-value reveal">
+      <span><i data-lucide="heart-handshake" aria-hidden="true"></i></span>
+      <h2>Invested in your growth</h2>
+      <p>Small cohorts make it possible to know each learner and support their goals.</p>
+    </article>
+    <article class="faculty-value reveal">
+      <span><i data-lucide="briefcase" aria-hidden="true"></i></span>
+      <h2>Connected to industry</h2>
+      <p>Our faculty bring current workplace insight into every programme they lead.</p>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Courses & fees · EduConnect{% endblock %}
+{% block meta_description %}Explore career-focused courses at EduConnect. Compare course fees, duration, levels, syllabus and admission details.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Courses</span>
+    </nav>
+    <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Courses &amp; fees</span>
+    <h1>Find the course that <br>moves you forward.</h1>
+    <p>Practical, mentor-led programmes designed around the skills employers need now. Explore by interest, level or study mode.</p>
+    <div class="page-hero-meta">
+      <span><i data-lucide="book-open" aria-hidden="true"></i>Career-focused programmes</span>
+      <span><i data-lucide="users" aria-hidden="true"></i>Expert-led learning</span>
+      <span><i data-lucide="monitor" aria-hidden="true"></i>Flexible study modes</span>
+    </div>
+  </div>
+</section>
+
+<section class="section course-listing-section">
+  <div class="container">
+    <div class="filter-panel reveal">
+      <form class="course-filter" method="get" action="{% url 'courses:list' %}" data-filter-form>
+        <div class="filter-search">
+          <label class="sr-only" for="{{ filter_form.q.id_for_label }}">Search courses</label>
+          <i data-lucide="search" aria-hidden="true"></i>
+          {{ filter_form.q }}
+        </div>
+        <div class="filter-control">
+          <label class="sr-only" for="{{ filter_form.category.id_for_label }}">Category</label>
+          {{ filter_form.category }}
+        </div>
+        <div class="filter-control">
+          <label class="sr-only" for="{{ filter_form.level.id_for_label }}">Level</label>
+          {{ filter_form.level }}
+        </div>
+        <div class="filter-control">
+          <label class="sr-only" for="{{ filter_form.mode.id_for_label }}">Study mode</label>
+          {{ filter_form.mode }}
+        </div>
+        <div class="filter-control">
+          <label class="sr-only" for="{{ filter_form.sort.id_for_label }}">Sort by</label>
+          {{ filter_form.sort }}
+        </div>
+        <button class="btn btn-primary filter-submit" type="submit">
+          <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+          Apply
+        </button>
+      </form>
+
+      <div class="category-pills" aria-label="Filter by category">
+        <a class="category-pill {% if not active_category %}active{% endif %}" href="{% url 'courses:list' %}">All courses</a>
+        {% for category in categories %}
+          <a class="category-pill {% if active_category.id == category.id %}active{% endif %}" href="{% url 'courses:list' %}?category={{ category.slug }}">
+            <i data-lucide="{{ category.icon }}" aria-hidden="true"></i>{{ category.name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="listing-head">
+      <div>
+        <h2>{% if course_count %}{{ course_count }} course{{ course_count|pluralize }}{% else %}Courses{% endif %}</h2>
+        <p>
+          {% if filter_form.q.value or active_category or active_level or filter_form.mode.value %}
+            Showing results for your selected filters.
+          {% else %}
+            Explore our current learning programmes.
+          {% endif %}
+        </p>
+      </div>
+      {% if filter_form.q.value or active_category or active_level or filter_form.mode.value or filter_form.sort.value %}
+        <a class="reset-filters" href="{% url 'courses:list' %}">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>Clear all filters
+        </a>
+      {% endif %}
+    </div>
+
+    {% if courses %}
+      <div class="course-grid">
+        {% for course in courses %}
+          {% include "partials/course_card.html" with course=course %}
+        {% endfor %}
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state empty-state-large">
+        <span class="empty-icon"><i data-lucide="search-x" aria-hidden="true"></i></span>
+        <h3>No courses matched your search</h3>
+        <p>Try a different keyword, remove a filter, or browse all available programmes.</p>
+        <a class="btn btn-primary" href="{% url 'courses:list' %}">View all courses</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="course-help-section">
+  <div class="container course-help-inner">
+    <div class="course-help-icon"><i data-lucide="message-circle" aria-hidden="true"></i></div>
+    <div>
+      <h2>Not sure which course is right for you?</h2>
+      <p>Tell us about your goals and our team will recommend a learning path that fits.</p>
+    </div>
+    <div class="course-help-actions">
+      <a class="btn btn-light" href="{% url 'admissions:enquiry' %}">Talk to an advisor</a>
+      <a class="course-help-call" href="tel:{{ site.phone|cut:' ' }}"><i data-lucide="phone" aria-hidden="true"></i>{{ site.phone }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Page not found · EduConnect{% endblock %}
+
+{% block content %}
+<section class="error-section">
+  <div class="error-glow" aria-hidden="true"></div>
+  <div class="container error-inner">
+    <span class="error-code">404</span>
+    <span class="eyebrow"><span class="eyebrow-line"></span>Page not found</span>
+    <h1>This page took <br>a different path.</h1>
+    <p>The page you're looking for may have moved, been removed, or never existed. Let's get you back to something useful.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary btn-lg" href="{% url 'core:home' %}">Back to home <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <a class="btn btn-outline btn-lg" href="{% url 'courses:list' %}">Explore courses</a>
+    </div>
+    <div class="error-links">
+      <a href="{% url 'faculty:list' %}">Faculty</a>
+      <a href="{% url 'core:contact' %}">Contact</a>
+      <a href="{% url 'admissions:enquiry' %}">Admissions</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

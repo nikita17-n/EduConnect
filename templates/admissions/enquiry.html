@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admission enquiry · EduConnect{% endblock %}
+{% block meta_description %}Enquire about admission to EduConnect. Share your details and our admissions team will help you choose the right course and batch.{% endblock %}
+
+{% block content %}
+<section class="enquiry-section">
+  <div class="enquiry-glow" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="breadcrumbs breadcrumbs-page" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Admission enquiry</span>
+    </nav>
+
+    <div class="enquiry-layout">
+      <aside class="enquiry-aside">
+        <div class="enquiry-aside-glow" aria-hidden="true"></div>
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Admissions open</span>
+        <h1>Start with a <br>conversation.</h1>
+        <p>Tell us a little about yourself. We'll help you find the right programme, understand the fee options and plan your next step — with no pressure.</p>
+
+        {% if requested_course %}
+          <div class="enquiry-course-preview">
+            <span class="enquiry-course-image">
+              {% if requested_course.image %}<img src="{{ requested_course.image.url }}" alt="">{% else %}<i data-lucide="book-open" aria-hidden="true"></i>{% endif %}
+            </span>
+            <span>
+              <small>You're enquiring about</small>
+              <strong>{{ requested_course.title }}</strong>
+              <span>{{ requested_course.duration }} · ₹{{ requested_course.fee|floatformat:0 }}</span>
+            </span>
+          </div>
+        {% endif %}
+
+        <div class="enquiry-steps">
+          <div class="enquiry-step">
+            <span>01</span>
+            <div><strong>Share your details</strong><p>Tell us about your goals and the course that caught your eye.</p></div>
+          </div>
+          <div class="enquiry-step">
+            <span>02</span>
+            <div><strong>Talk to an advisor</strong><p>We'll answer your questions and help you compare options.</p></div>
+          </div>
+          <div class="enquiry-step">
+            <span>03</span>
+            <div><strong>Choose your next step</strong><p>Pick the right programme and start your learning journey.</p></div>
+          </div>
+        </div>
+
+        <div class="enquiry-contact">
+          <span class="enquiry-contact-icon"><i data-lucide="headset" aria-hidden="true"></i></span>
+          <div>
+            <small>Prefer to talk now?</small>
+            <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a>
+            <span>{{ site.office_hours }}</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="enquiry-form-card">
+        <div class="enquiry-form-head">
+          <span class="enquiry-form-icon"><i data-lucide="clipboard-pen-line" aria-hidden="true"></i></span>
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>Enquiry form</span>
+            <h2>Tell us what you're looking for.</h2>
+            <p>Fields marked with <span class="required-mark">*</span> are required.</p>
+          </div>
+        </div>
+
+        {% if form.errors %}
+          <div class="form-alert" role="alert">
+            <i data-lucide="circle-alert" aria-hidden="true"></i>
+            <p>Some details need your attention. Please check the highlighted fields below.</p>
+          </div>
+        {% endif %}
+        {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            <i data-lucide="circle-alert" aria-hidden="true"></i>
+            <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'admissions:enquiry' %}" class="form enquiry-form" data-validate novalidate>
+          {% csrf_token %}
+          <div class="form-grid form-grid-two">
+            {% include "partials/form_field.html" with field=form.full_name %}
+            {% include "partials/form_field.html" with field=form.email %}
+          </div>
+          <div class="form-grid form-grid-two">
+            {% include "partials/form_field.html" with field=form.phone %}
+            {% include "partials/form_field.html" with field=form.course %}
+          </div>
+          {% include "partials/form_field.html" with field=form.qualification %}
+          {% include "partials/form_field.html" with field=form.message %}
+          <div class="hp-field" aria-hidden="true">{{ form.website }}</div>
+          {% include "partials/form_field.html" with field=form.consent %}
+
+          <div class="form-footer form-footer-column">
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-loading-label="Sending your enquiry…">
+              Submit enquiry <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+            <p class="form-privacy"><i data-lucide="shield-check" aria-hidden="true"></i>Your information is secure. We'll only use it to respond to your enquiry.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Something went wrong · EduConnect{% endblock %}
+
+{% block content %}
+<section class="error-section">
+  <div class="error-glow" aria-hidden="true"></div>
+  <div class="container error-inner">
+    <span class="error-code">500</span>
+    <span class="eyebrow"><span class="eyebrow-line"></span>Unexpected error</span>
+    <h1>Something needs <br>a moment.</h1>
+    <p>We hit an unexpected problem while loading this page. Please try again, or reach out to our team if it keeps happening.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary btn-lg" href="{% url 'core:home' %}">Back to home <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <a class="btn btn-outline btn-lg" href="{% url 'core:contact' %}">Contact support</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

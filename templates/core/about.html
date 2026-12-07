@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}About us · EduConnect{% endblock %}
+{% block meta_description %}Discover EduConnect's approach to career-focused education: expert mentors, practical learning and a commitment to learner outcomes.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">About us</span>
+    </nav>
+    <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>About EduConnect</span>
+    <h1>Education with purpose. <br>Skills with impact.</h1>
+    <p>We believe the right learning experience can change the direction of a career. Our job is to make that experience practical, personal and worth every hour you invest.</p>
+  </div>
+</section>
+
+<section class="section about-story-section">
+  <div class="container about-story-grid">
+    <div class="about-story-media reveal">
+      <div class="about-image-frame">
+        <img src="{% static 'images/about-team.jpg' %}" alt="The EduConnect learning community collaborating" width="1200" height="900">
+        <span class="about-image-shade" aria-hidden="true"></span>
+      </div>
+      <div class="about-floating-stat">
+        <strong>{{ stats.students|intcomma }}+</strong>
+        <span>learners trained since {{ site.established_year }}</span>
+      </div>
+      <div class="about-floating-accent" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+    </div>
+
+    <div class="about-story-copy reveal">
+      <span class="eyebrow"><span class="eyebrow-line"></span>Our story</span>
+      <h2>Built for the gap between education and work.</h2>
+      <p class="lead">EduConnect began with a simple observation: talented people were finishing courses without the confidence or practical experience to do the job.</p>
+      <p>We set out to build something different — a learning institute where the curriculum is shaped by real work, mentors stay close to learners, and every project helps you build evidence of what you can do. Today, our community spans students, career changers and working professionals who want to move forward with clarity.</p>
+      <div class="about-principles">
+        <div><i data-lucide="target" aria-hidden="true"></i><span><strong>Practical by design</strong><small>Learning you can apply immediately</small></span></div>
+        <div><i data-lucide="users" aria-hidden="true"></i><span><strong>Human support</strong><small>Mentors who know your name</small></span></div>
+        <div><i data-lucide="trending-up" aria-hidden="true"></i><span><strong>Focused on progress</strong><small>Outcomes over attendance</small></span></div>
+      </div>
+      <a class="btn btn-primary" href="{% url 'courses:list' %}">Explore our programmes <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="mission-section">
+  <div class="container mission-grid">
+    <article class="mission-card mission-card-dark reveal">
+      <span class="mission-icon"><i data-lucide="compass" aria-hidden="true"></i></span>
+      <span class="mission-label">Our mission</span>
+      <h2>Make career-focused education practical, accessible and genuinely useful.</h2>
+      <p>We help learners build the skills, portfolio and confidence to take their next professional step.</p>
+    </article>
+    <article class="mission-card mission-card-light reveal">
+      <span class="mission-icon"><i data-lucide="eye" aria-hidden="true"></i></span>
+      <span class="mission-label">Our vision</span>
+      <h2>A learning community where ambition meets opportunity.</h2>
+      <p>We aim to be the institute people recommend when they want to grow — not just collect another certificate.</p>
+    </article>
+  </div>
+</section>
+
+<section class="about-stats-section">
+  <div class="container">
+    <div class="about-stats-grid">
+      <div class="about-stat reveal">
+        <span data-counter data-target="{{ stats.students }}">{{ stats.students|intcomma }}</span><sup>+</sup>
+        <p>Students enrolled</p>
+      </div>
+      <div class="about-stat reveal">
+        <span data-counter data-target="{{ stats.faculty }}">{{ stats.faculty }}</span><sup>+</sup>
+        <p>Expert faculty</p>
+      </div>
+      <div class="about-stat reveal">
+        <span data-counter data-target="{{ stats.courses }}">{{ stats.courses }}</span>
+        <p>Available courses</p>
+      </div>
+      <div class="about-stat reveal">
+        <span data-counter data-target="{{ stats.graduates }}">{{ stats.graduates|intcomma }}</span><sup>+</sup>
+        <p>Successful graduates</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section values-section">
+  <div class="container">
+    <div class="split-heading reveal">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-line"></span>What guides us</span>
+        <h2>Principles we teach by.</h2>
+        <p>Our decisions as an institute are shaped by a few simple beliefs.</p>
+      </div>
+    </div>
+    <div class="values-grid">
+      <article class="value-card reveal">
+        <span class="value-number">01</span>
+        <span class="value-icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+        <h3>Clarity over complexity</h3>
+        <p>Good teaching makes difficult ideas feel approachable. We explain the why, not just the how.</p>
+      </article>
+      <article class="value-card reveal">
+        <span class="value-number">02</span>
+        <span class="value-icon"><i data-lucide="flask-conical" aria-hidden="true"></i></span>
+        <h3>Practice over theory</h3>
+        <p>You learn by building. Every programme includes hands-on work that mirrors real industry tasks.</p>
+      </article>
+      <article class="value-card reveal">
+        <span class="value-number">03</span>
+        <span class="value-icon"><i data-lucide="heart-handshake" aria-hidden="true"></i></span>
+        <h3>People over process</h3>
+        <p>We stay small enough to know our learners and flexible enough to support different starting points.</p>
+      </article>
+      <article class="value-card reveal">
+        <span class="value-number">04</span>
+        <span class="value-icon"><i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+        <h3>Progress over perfection</h3>
+        <p>Careers are built through consistent steps. We help you focus on the next meaningful move.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section about-faculty-section">
+  <div class="container">
+    <div class="split-heading reveal">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-line"></span>The people behind EduConnect</span>
+        <h2>Teachers. Practitioners. Cheerleaders.</h2>
+      </div>
+      <a class="btn btn-outline" href="{% url 'faculty:list' %}">Meet all faculty <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="faculty-grid">
+      {% for member in faculty_preview %}
+        {% include "partials/faculty_card.html" with faculty=member %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="admission-banner admission-banner-compact reveal">
+      <div class="banner-orb banner-orb-one" aria-hidden="true"></div>
+      <div class="banner-grid" aria-hidden="true"></div>
+      <div class="banner-content">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Take the next step</span>
+        <h2>Ready to build something <br>that lasts?</h2>
+        <p>Find a programme that matches your ambition and get the support to make it happen.</p>
+        <div class="banner-actions">
+          <a class="btn btn-light btn-lg" href="{% url 'courses:list' %}">Explore courses <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          <a class="banner-call" href="tel:{{ site.phone|cut:' ' }}">
+            <span class="banner-call-icon"><i data-lucide="phone" aria-hidden="true"></i></span>
+            <span><small>Talk to us</small><strong>{{ site.phone }}</strong></span>
+          </a>
+        </div>
+      </div>
+      <div class="banner-aside banner-aside-stats" aria-hidden="true">
+        <div class="banner-big-stat"><strong>{{ stats.graduates|intcomma }}+</strong><span>graduates and counting</span></div>
+        <div class="banner-rating"><span aria-hidden="true">★★★★★</span><small>Learning that earns referrals</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

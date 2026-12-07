@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}EduConnect · Build your future with the right skills{% endblock %}
+{% block meta_description %}Career-focused courses in technology, data, design and business with expert mentors, practical projects and dedicated career support.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Career-first education</span>
+      <h1>Build your future with the <span class="gradient-text">right skills.</span></h1>
+      <p class="hero-lede">
+        Industry-led programmes, hands-on projects and one-to-one mentorship designed
+        to turn your ambition into a career you love.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light btn-lg" href="{% url 'courses:list' %}">
+          Explore courses
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="btn btn-glass btn-lg" href="{% url 'admissions:enquiry' %}">
+          Enquire now
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="hero-proof">
+        <div class="avatar-stack" aria-hidden="true">
+          {% for member in faculty_preview|slice:":3" %}
+            {% if member.photo %}
+              <img src="{{ member.photo.url }}" alt="">
+            {% else %}
+              <span>{{ member.initials }}</span>
+            {% endif %}
+          {% empty %}
+            <span>EC</span>
+          {% endfor %}
+        </div>
+        <div class="hero-proof-text">
+          <span class="stars" aria-label="Average rating {{ average_rating }} out of 5">
+            <span aria-hidden="true">★★★★★</span>
+            <strong>{{ average_rating }}</strong>
+          </span>
+          <p>Trusted by {{ stats.students|intcomma }}+ learners</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-card">
+        <img src="{% static 'images/hero-students.jpg' %}" alt="Students collaborating on a project at EduConnect" width="1200" height="900">
+        <div class="hero-photo-shade" aria-hidden="true"></div>
+        <span class="live-pill"><span class="pulse-dot"></span>Live learning community</span>
+        <div class="hero-photo-caption">
+          <span>Learn with people who care</span>
+          <strong>Mentors. Makers. Future leaders.</strong>
+        </div>
+      </div>
+
+      {% with lead_course=featured_courses.0 %}
+        {% if lead_course %}
+          <a class="floating-card floating-course" href="{{ lead_course.get_absolute_url }}">
+            <span class="floating-course-image">
+              {% if lead_course.image %}
+                <img src="{{ lead_course.image.url }}" alt="">
+              {% else %}
+                <i data-lucide="book-open" aria-hidden="true"></i>
+              {% endif %}
+            </span>
+            <span class="floating-course-copy">
+              <small>Popular career track</small>
+              <strong>{{ lead_course.title }}</strong>
+              <span>{{ lead_course.duration }}</span>
+            </span>
+            <i class="floating-arrow" data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        {% endif %}
+      {% endwith %}
+
+      <div class="floating-card floating-stat">
+        <span class="floating-stat-icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></span>
+        <span>
+          <strong>{{ stats.students|intcomma }}+</strong>
+          <small>Learners trained</small>
+        </span>
+        <span class="trend-pill"><i data-lucide="trending-up" aria-hidden="true"></i> Growing</span>
+      </div>
+
+      <div class="hero-badge" aria-hidden="true">
+        <span><i data-lucide="award"></i></span>
+        <strong>Industry <br>certified</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-highlights">
+      <div class="highlight-item">
+        <span class="highlight-icon"><i data-lucide="book-open" aria-hidden="true"></i></span>
+        <div><strong>Industry-led curriculum</strong><span>Built around real roles</span></div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+        <div><strong>Mentors from the field</strong><span>Learn from practitioners</span></div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon"><i data-lucide="briefcase" aria-hidden="true"></i></span>
+        <div><strong>Career support</strong><span>Guidance that goes further</span></div>
+      </div>
+      <div class="highlight-item">
+        <span class="highlight-icon"><i data-lucide="monitor" aria-hidden="true"></i></span>
+        <div><strong>Flexible learning</strong><span>On campus, online or hybrid</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container stats-layout">
+    <div class="stats-intro reveal">
+      <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Measured in outcomes</span>
+      <h2>Learning that moves your career forward.</h2>
+      <p>We combine rigorous teaching with practical experience, so every learner leaves ready for what comes next.</p>
+      <span class="stats-since">Shaping careers since {{ site.established_year }}</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+        <div class="stat-value"><span data-counter data-target="{{ stats.students }}">{{ stats.students|intcomma }}</span><sup>+</sup></div>
+        <p>Students enrolled</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-icon"><i data-lucide="graduation-cap" aria-hidden="true"></i></span>
+        <div class="stat-value"><span data-counter data-target="{{ stats.faculty }}">{{ stats.faculty }}</span><sup>+</sup></div>
+        <p>Expert faculty</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-icon"><i data-lucide="book-open" aria-hidden="true"></i></span>
+        <div class="stat-value"><span data-counter data-target="{{ stats.courses }}">{{ stats.courses }}</span></div>
+        <p>Available courses</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-icon"><i data-lucide="award" aria-hidden="true"></i></span>
+        <div class="stat-value"><span data-counter data-target="{{ stats.graduates }}">{{ stats.graduates|intcomma }}</span><sup>+</sup></div>
+        <p>Successful graduates</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section featured-section">
+  <div class="container">
+    <div class="split-heading reveal">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-line"></span>Featured programmes</span>
+        <h2>Courses built for the real world.</h2>
+        <p>Choose a learning path shaped by the tools, workflows and expectations of today's workplaces.</p>
+      </div>
+      <a class="btn btn-outline" href="{% url 'courses:list' %}">
+        Browse all courses
+        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="course-grid">
+      {% for course in featured_courses %}
+        {% include "partials/course_card.html" with course=course %}
+      {% empty %}
+        <div class="empty-state">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <h3>Courses are being prepared</h3>
+          <p>Our next learning programmes will be published soon. Talk to our team for guidance.</p>
+          <a class="btn btn-primary" href="{% url 'admissions:enquiry' %}">Enquire now</a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="category-strip reveal">
+      <span class="category-strip-label">Browse by interest</span>
+      <div class="category-strip-links">
+        {% for category in categories %}
+          <a href="{% url 'courses:list' %}?category={{ category.slug }}">
+            <i data-lucide="{{ category.icon }}" aria-hidden="true"></i>
+            {{ category.name }}
+            <span>{{ category.course_count }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section why-section">
+  <div class="why-glow" aria-hidden="true"></div>
+  <div class="container why-layout">
+    <div class="why-intro reveal">
+      <span class="eyebrow"><span class="eyebrow-line"></span>Why EduConnect</span>
+      <h2>A better way to learn. <br>A smarter way to grow.</h2>
+      <p>
+        We keep cohorts small, teaching practical and feedback personal. The result is
+        a learning experience that builds real confidence — not just a certificate.
+      </p>
+      <ul class="check-list">
+        <li><i data-lucide="check" aria-hidden="true"></i>Small, focused learning cohorts</li>
+        <li><i data-lucide="check" aria-hidden="true"></i>Projects reviewed by industry mentors</li>
+        <li><i data-lucide="check" aria-hidden="true"></i>Lifetime access to learning resources</li>
+      </ul>
+      <a class="btn btn-dark" href="{% url 'core:about' %}">
+        Discover our approach
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </a>
+      <div class="why-quote">
+        <span class="why-quote-mark">“</span>
+        <p>Education should open doors, not just fill notebooks.</p>
+        <span>— The EduConnect philosophy</span>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><i data-lucide="users" aria-hidden="true"></i></span><span class="feature-number">01</span></div>
+        <h3>Experienced instructors</h3>
+        <p>Learn from practitioners who bring real projects, real decisions and current industry context into every session.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><i data-lucide="laptop" aria-hidden="true"></i></span><span class="feature-number">02</span></div>
+        <h3>Practical learning</h3>
+        <p>Build portfolio-ready work through guided labs, team projects and challenges modelled on real business problems.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><i data-lucide="layers" aria-hidden="true"></i></span><span class="feature-number">03</span></div>
+        <h3>Industry-relevant curriculum</h3>
+        <p>Our syllabus is reviewed regularly so you learn the tools and thinking that employers are actually hiring for.</p>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-top"><span class="feature-icon"><i data-lucide="compass" aria-hidden="true"></i></span><span class="feature-number">04</span></div>
+        <h3>Career guidance</h3>
+        <p>Get support with your portfolio, interview preparation and job search from a team invested in your next step.</p>
+      </article>
+      <article class="feature-card feature-card-wide reveal">
+        <div class="feature-top"><span class="feature-icon"><i data-lucide="award" aria-hidden="true"></i></span><span class="feature-number">05</span></div>
+        <h3>Certification that means something</h3>
+        <p>Complete a rigorous final project and earn an EduConnect certificate that reflects demonstrable, practical ability — supported by feedback from your mentors.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section faculty-section">
+  <div class="container">
+    <div class="split-heading reveal">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-line"></span>Meet your mentors</span>
+        <h2>Learn from people who've been there.</h2>
+        <p>Our faculty combine deep subject knowledge with the perspective of working professionals.</p>
+      </div>
+      <a class="btn btn-outline" href="{% url 'faculty:list' %}">
+        Meet the faculty
+        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="faculty-grid">
+      {% for member in faculty_preview %}
+        {% include "partials/faculty_card.html" with faculty=member %}
+      {% empty %}
+        <div class="empty-state">
+          <h3>Faculty profiles coming soon</h3>
+          <p>Our academic team is being updated. Please check back shortly.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials-section">
+  <div class="testimonial-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="testimonial-head reveal">
+      <div>
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Student stories</span>
+        <h2>Real people. Real progress.</h2>
+      </div>
+      <div class="testimonial-rating">
+        <span class="rating-score">{{ average_rating }}</span>
+        <span>
+          <span class="stars stars-light" aria-hidden="true">★★★★★</span>
+          <small>Average learner rating</small>
+        </span>
+      </div>
+    </div>
+
+    <div class="testimonial-carousel" data-carousel>
+      <div class="testimonial-track" data-carousel-track>
+        {% for testimonial in testimonials %}
+          <article class="testimonial-card">
+            <div class="testimonial-card-top">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="stars stars-light" aria-label="{{ testimonial.rating }} out of 5 stars">
+                <span aria-hidden="true">{% if testimonial.rating == 5 %}★★★★★{% elif testimonial.rating == 4 %}★★★★☆{% elif testimonial.rating == 3 %}★★★☆☆{% elif testimonial.rating == 2 %}★★☆☆☆{% else %}★☆☆☆☆{% endif %}</span>
+              </span>
+            </div>
+            <blockquote>{{ testimonial.quote }}</blockquote>
+            <div class="testimonial-person">
+              {% if testimonial.photo %}
+                <img class="avatar avatar-md" src="{{ testimonial.photo.url }}" alt="">
+              {% else %}
+                <span class="avatar avatar-md avatar-gradient">{{ testimonial.initials }}</span>
+              {% endif %}
+              <div>
+                <strong>{{ testimonial.student_name }}</strong>
+                <span>{% if testimonial.role %}{{ testimonial.role }}{% elif testimonial.course %}{{ testimonial.course.title }}{% else %}EduConnect learner{% endif %}</span>
+              </div>
+            </div>
+          </article>
+        {% empty %}
+          <article class="testimonial-card">
+            <blockquote>Student stories will appear here as our community grows.</blockquote>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-button" type="button" aria-label="Previous testimonial" data-carousel-prev>
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+        </button>
+        <button class="carousel-button" type="button" aria-label="Next testimonial" data-carousel-next>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="admission-banner reveal">
+      <div class="banner-orb banner-orb-one" aria-hidden="true"></div>
+      <div class="banner-orb banner-orb-two" aria-hidden="true"></div>
+      <div class="banner-grid" aria-hidden="true"></div>
+      <div class="banner-content">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Admissions open</span>
+        <h2>Your next chapter <br>starts with one conversation.</h2>
+        <p>Tell us where you want to go. Our admissions team will help you find the right programme and plan your next step.</p>
+        <div class="banner-actions">
+          <a class="btn btn-light btn-lg" href="{% url 'admissions:enquiry' %}">
+            Start your enquiry
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="banner-call" href="tel:{{ site.phone|cut:' ' }}">
+            <span class="banner-call-icon"><i data-lucide="phone" aria-hidden="true"></i></span>
+            <span><small>Prefer to talk?</small><strong>{{ site.phone }}</strong></span>
+          </a>
+        </div>
+      </div>
+      <div class="banner-aside" aria-hidden="true">
+        <div class="banner-mini-card">
+          <span class="banner-mini-icon"><i data-lucide="calendar-days"></i></span>
+          <div><small>New cohort</small><strong>Admissions open</strong></div>
+        </div>
+        <div class="banner-mini-card banner-mini-offset">
+          <span class="banner-mini-icon"><i data-lucide="message-circle"></i></span>
+          <div><small>Free counselling</small><strong>1-to-1 guidance</strong></div>
+        </div>
+        <div class="banner-mini-card">
+          <span class="banner-mini-icon"><i data-lucide="sparkles"></i></span>
+          <div><small>Learn your way</small><strong>Campus or online</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

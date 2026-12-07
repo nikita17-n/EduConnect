@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My profile · EduConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+  <div class="container account-layout">
+    {% include "partials/account_sidebar.html" with profile=profile %}
+
+    <div class="account-main">
+      <div class="dashboard-heading">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-line"></span>Account settings</span>
+          <h1>My profile</h1>
+          <p>Keep your personal and learning details up to date.</p>
+        </div>
+        <a class="btn btn-outline" href="{% url 'accounts:dashboard' %}"><i data-lucide="arrow-left" aria-hidden="true"></i>Back to dashboard</a>
+      </div>
+
+      <div class="profile-edit-layout">
+        <div class="profile-avatar-card">
+          <div class="profile-avatar-large">
+            {% if profile.avatar %}
+              <img src="{{ profile.avatar.url }}" alt="{{ profile.full_name }}">
+            {% else %}
+              <span>{{ profile.initials }}</span>
+            {% endif %}
+          </div>
+          <h2>{{ profile.full_name }}</h2>
+          <p>{{ profile.user.email }}</p>
+          <span class="account-id">{{ profile.student_id }}</span>
+          <p class="profile-avatar-note">Upload a profile photo using the form to personalise your account.</p>
+        </div>
+
+        <div class="dashboard-card profile-form-card">
+          <form method="post" enctype="multipart/form-data" action="{% url 'accounts:profile_edit' %}" class="form" data-validate novalidate>
+            {% csrf_token %}
+            <div class="form-section-title">
+              <h2>Personal information</h2>
+              <p>These details are used only for your student account and support.</p>
+            </div>
+            <div class="form-grid form-grid-two">
+              {% include "partials/form_field.html" with field=form.first_name %}
+              {% include "partials/form_field.html" with field=form.last_name %}
+            </div>
+            <div class="form-grid form-grid-two">
+              {% include "partials/form_field.html" with field=form.email %}
+              {% include "partials/form_field.html" with field=form.phone %}
+            </div>
+            <div class="form-section-title form-section-divider">
+              <h2>Learning details</h2>
+              <p>Tell us about your background and what you want to learn.</p>
+            </div>
+            <div class="form-grid form-grid-two">
+              {% include "partials/form_field.html" with field=form.qualification %}
+              {% include "partials/form_field.html" with field=form.interested_course %}
+            </div>
+            {% include "partials/form_field.html" with field=form.avatar %}
+            {% include "partials/form_field.html" with field=form.bio %}
+            {% include "partials/form_field.html" with field=form.receive_updates %}
+            <div class="form-footer">
+              <a class="text-link" href="{% url 'accounts:dashboard' %}">Cancel</a>
+              <button class="btn btn-primary" type="submit" data-loading-label="Saving changes…">Save changes <i data-lucide="check" aria-hidden="true"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

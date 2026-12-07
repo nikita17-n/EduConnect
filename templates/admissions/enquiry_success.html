@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Enquiry received · EduConnect{% endblock %}
+
+{% block content %}
+<section class="success-section">
+  <div class="success-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="success-card reveal">
+      <span class="success-icon"><i data-lucide="check" aria-hidden="true"></i></span>
+      <span class="eyebrow"><span class="eyebrow-line"></span>Enquiry received</span>
+      <h1>Thank you{% if enquiry %}, {{ enquiry.full_name }}{% endif %}.</h1>
+      <p class="success-lead">Your enquiry is with our admissions team. We'll get in touch within one working day to talk through your options and answer your questions.</p>
+
+      {% if enquiry %}
+        <div class="success-reference">
+          <span>Your enquiry reference</span>
+          <strong>{{ enquiry.reference }}</strong>
+          {% if enquiry.course %}<p>{{ enquiry.course.title }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      <div class="success-steps">
+        <div class="success-step">
+          <span><i data-lucide="inbox" aria-hidden="true"></i></span>
+          <h2>We review your enquiry</h2>
+          <p>Our team looks at your goals and chosen course.</p>
+        </div>
+        <div class="success-step">
+          <span><i data-lucide="phone-call" aria-hidden="true"></i></span>
+          <h2>We reach out</h2>
+          <p>An advisor contacts you to discuss your next step.</p>
+        </div>
+        <div class="success-step">
+          <span><i data-lucide="rocket" aria-hidden="true"></i></span>
+          <h2>You get started</h2>
+          <p>Choose your programme and begin your learning journey.</p>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a class="btn btn-primary" href="{% url 'courses:list' %}">Explore courses <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-outline" href="{% url 'core:home' %}">Back to home</a>
+      </div>
+
+      <p class="success-help">Need to add something? Call us on <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a> or email <a href="mailto:{{ site.admissions_email }}">{{ site.admissions_email }}</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

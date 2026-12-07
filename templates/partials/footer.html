@@ -1,0 +1,87 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="{% url 'core:home' %}" aria-label="EduConnect home">
+        <img src="{% static 'images/logo-mark.svg' %}" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">EduConnect</span>
+          <span class="brand-sub">Learn. Build. Lead.</span>
+        </span>
+      </a>
+      <p>{{ site.short_about }}</p>
+      <div class="social-links" aria-label="EduConnect on social media">
+        {% if site.linkedin_url %}
+          <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i data-lucide="linkedin" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if site.instagram_url %}
+          <a href="{{ site.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i data-lucide="instagram" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if site.facebook_url %}
+          <a href="{{ site.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i data-lucide="facebook" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if site.youtube_url %}
+          <a href="{{ site.youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i data-lucide="youtube" aria-hidden="true"></i></a>
+        {% endif %}
+        {% if site.x_url %}
+          <a href="{{ site.x_url }}" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><i data-lucide="twitter" aria-hidden="true"></i></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="{% url 'core:about' %}">About EduConnect</a></li>
+        <li><a href="{% url 'courses:list' %}">All courses & fees</a></li>
+        <li><a href="{% url 'faculty:list' %}">Our faculty</a></li>
+        <li><a href="{% url 'core:contact' %}">Contact us</a></li>
+        <li><a href="{% url 'accounts:register' %}">Student registration</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h2>Programmes</h2>
+      <ul class="footer-links">
+        {% for category in nav_categories %}
+          <li><a href="{% url 'courses:list' %}?category={{ category.slug }}">{{ category.name }}</a></li>
+        {% empty %}
+          <li><a href="{% url 'courses:list' %}">Browse programmes</a></li>
+        {% endfor %}
+        <li><a href="{% url 'admissions:enquiry' %}">Admission enquiry</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column footer-contact">
+      <h2>Visit or reach out</h2>
+      <address>
+        <span class="footer-contact-item">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <span>{{ site.address }}</span>
+        </span>
+        <a class="footer-contact-item" href="tel:{{ site.phone|cut:' ' }}">
+          <i data-lucide="phone" aria-hidden="true"></i>
+          <span>{{ site.phone }}</span>
+        </a>
+        <a class="footer-contact-item" href="mailto:{{ site.email }}">
+          <i data-lucide="mail" aria-hidden="true"></i>
+          <span>{{ site.email }}</span>
+        </a>
+        <span class="footer-contact-item">
+          <i data-lucide="clock" aria-hidden="true"></i>
+          <span>{{ site.office_hours }}</span>
+        </span>
+      </address>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {% now "Y" %} {{ site.site_name }}. All rights reserved.</p>
+    <p class="footer-bottom-links">
+      <a href="{% url 'admissions:enquiry' %}">Admissions</a>
+      <a href="{% url 'accounts:login' %}">Student portal</a>
+      <span>Built with care for ambitious learners.</span>
+    </p>
+  </div>
+</footer>

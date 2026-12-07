@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ faculty.name }} · Faculty · EduConnect{% endblock %}
+{% block meta_description %}{{ faculty.bio|truncatewords:28 }}{% endblock %}
+
+{% block content %}
+<section class="profile-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-grid" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{% url 'faculty:list' %}">Faculty</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ faculty.name }}</span>
+    </nav>
+    <div class="profile-hero-grid">
+      <div class="profile-photo-wrap">
+        {% if faculty.photo %}
+          <img src="{{ faculty.photo.url }}" alt="Portrait of {{ faculty.name }}" width="800" height="900">
+        {% else %}
+          <span class="profile-placeholder">{{ faculty.initials }}</span>
+        {% endif %}
+        <span class="profile-exp-badge">{{ faculty.experience_years }}+ years <br><small>experience</small></span>
+      </div>
+      <div class="profile-copy">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span>Faculty profile</span>
+        <h1>{{ faculty.name }}</h1>
+        <p class="profile-designation">{{ faculty.designation }}</p>
+        <p class="profile-qualification"><i data-lucide="graduation-cap" aria-hidden="true"></i>{{ faculty.qualification }}</p>
+        <p class="profile-intro">{{ faculty.bio|truncatewords:34 }}</p>
+        <div class="specialty-tags specialty-tags-light">
+          {% for specialty in faculty.specialization_list %}<span>{{ specialty }}</span>{% endfor %}
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn-light" href="{% url 'admissions:enquiry' %}">Learn with {{ faculty.first_name }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+          {% if faculty.email %}<a class="btn btn-glass" href="mailto:{{ faculty.email }}"><i data-lucide="mail" aria-hidden="true"></i>Email</a>{% endif %}
+          {% if faculty.linkedin_url %}<a class="profile-linkedin" href="{{ faculty.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i data-lucide="linkedin" aria-hidden="true"></i></a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faculty-profile-section">
+  <div class="container faculty-profile-layout">
+    <div class="faculty-profile-main">
+      <article class="course-content-block reveal">
+        <span class="eyebrow"><span class="eyebrow-line"></span>About {{ faculty.first_name }}</span>
+        <h2>Teaching with context and clarity.</h2>
+        <div class="rich-text">{{ faculty.bio|linebreaks }}</div>
+      </article>
+
+      <article class="course-content-block reveal">
+        <span class="eyebrow"><span class="eyebrow-line"></span>Areas of expertise</span>
+        <h2>What {{ faculty.first_name }} teaches</h2>
+        <div class="expertise-grid">
+          {% for specialty in faculty.specialization_list %}
+            <div class="expertise-item">
+              <span><i data-lucide="check" aria-hidden="true"></i></span>
+              <p>{{ specialty }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </article>
+
+      {% if faculty.active_courses %}
+        <article class="course-content-block reveal">
+          <span class="eyebrow"><span class="eyebrow-line"></span>Current teaching</span>
+          <h2>Programmes led by {{ faculty.first_name }}</h2>
+          <div class="faculty-course-list">
+            {% for course in faculty.active_courses %}
+              <a class="faculty-course-row" href="{{ course.get_absolute_url }}">
+                <span class="faculty-course-image">
+                  {% if course.image %}<img src="{{ course.image.url }}" alt="">{% else %}<i data-lucide="book-open"></i>{% endif %}
+                </span>
+                <span class="faculty-course-info">
+                  <small>{{ course.category.name }} · {{ course.get_level_display }}</small>
+                  <strong>{{ course.title }}</strong>
+                  <span>{{ course.duration }} · {{ course.get_mode_display }}</span>
+                </span>
+                <i data-lucide="arrow-up-right" class="faculty-course-arrow" aria-hidden="true"></i>
+              </a>
+            {% endfor %}
+          </div>
+        </article>
+      {% endif %}
+    </div>
+
+    <aside class="faculty-profile-sidebar">
+      <div class="profile-details-card">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Designation</dt><dd>{{ faculty.designation }}</dd></div>
+          <div><dt>Qualification</dt><dd>{{ faculty.qualification }}</dd></div>
+          <div><dt>Experience</dt><dd>{{ faculty.experience_years }}+ years</dd></div>
+          <div><dt>Specialisation</dt><dd>{{ faculty.specialization }}</dd></div>
+        </dl>
+        {% if faculty.email %}<a class="btn btn-primary btn-block" href="mailto:{{ faculty.email }}"><i data-lucide="mail" aria-hidden="true"></i>Contact faculty</a>{% endif %}
+      </div>
+      <div class="help-card help-card-dark">
+        <span class="help-card-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+        <h3>Ready to learn from our mentors?</h3>
+        <p>Explore the programmes taught by our faculty and find your fit.</p>
+        <a class="text-link text-link-light" href="{% url 'courses:list' %}">Browse courses <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

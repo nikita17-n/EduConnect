@@ -1,0 +1,38 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>{% block title %}{{ page_title|default:site.tagline }} · {{ site.site_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.short_about }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title|default:site.tagline }} · {{ site.site_name }}{% endblock %}">
+  <meta property="og:description" content="{{ site.short_about }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/dm-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/manrope.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{{ body_class|default:'' }}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% include "partials/header.html" %}
+  {% include "partials/messages.html" %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="{% static 'vendor/bootstrap.bundle.min.js' %}" defer></script>
+  <script src="{% static 'vendor/lucide.min.js' %}" defer></script>
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
