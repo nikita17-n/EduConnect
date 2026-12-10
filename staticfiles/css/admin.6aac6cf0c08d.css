@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  --primary: #00638e;
+  --secondary: #004a6b;
+  --accent: #bfd8e3;
+  --header-bg: #03090c;
+  --header-color: #ffffff;
+  --header-link-color: #bfd8e3;
+  --header-branding-color: #ffffff;
+  --breadcrumbs-fg: #dbeaf1;
+  --breadcrumbs-link-fg: #ffffff;
+  --breadcrumbs-bg: #004a6b;
+  --button-fg: #ffffff;
+  --button-bg: #00638e;
+  --button-hover-bg: #004a6b;
+  --default-button-bg: #00638e;
+  --default-button-hover-bg: #004a6b;
+  --link-fg: #00638e;
+  --link-hover-color: #004a6b;
+  --link-selected-fg: #004a6b;
+  --body-fg: #1b272d;
+  --body-bg: #f4f8fa;
+  --body-quiet-color: #5b6d76;
+  --body-medium-color: #40535c;
+  --body-loud-color: #111b20;
+  --body-small-color: #5b6d76;
+  --border-color: #d5e2e8;
+  --hairline-color: #dfe9ed;
+  --darkened-bg: #edf4f6;
+  --selected-bg: #e4f0f4;
+  --selected-row: #eff8fb;
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #00638e;
+  --object-tools-hover-bg: #004a6b;
+  --error-fg: #b3261e;
+  --message-success-bg: #dff3e7;
+  --message-warning-bg: #fff4d6;
+  --message-error-bg: #fde2e0;
+}
+
+#header {
+  background: linear-gradient(110deg, #03090c 0%, #002b3d 72%, #004a6b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+  color: #fff;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#branding h1 a::before {
+  content: "EC";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #004a6b, #8cb9cc);
+  color: #fff;
+  font-size: 0.7rem;
+  vertical-align: -8px;
+}
+
+#site-name a {
+  color: #fff;
+}
+
+.theme-toggle {
+  color: #bfd8e3;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: linear-gradient(100deg, #004a6b, #00638e);
+  color: #fff;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  border-radius: 7px;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+  background: #00638e;
+}
+
+.button.default:hover,
+input[type="submit"].default:hover,
+.submit-row input.default:hover {
+  background: #004a6b;
+}
+
+#changelist-filter h2 {
+  background: #004a6b;
+}
+
+#content h1,
+#content > h1 {
+  color: #14232a;
+  font-weight: 600;
+}
+
+.module h2,
+.module caption,
+.inline-group h2,
+#changelist-filter h2 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#recent-actions-module h2,
+#recent-actions-module h3 {
+  color: #14232a;
+}
+
+#changelist-filter h3,
+#changelist-filter li.selected a {
+  color: #004a6b;
+}
+
+#result_list thead th a,
+#result_list thead th {
+  color: #14232a;
+}
+
+#result_list tbody th a,
+#result_list tbody td a {
+  color: #005a82;
+  font-weight: 600;
+}
+
+#result_list tbody tr:hover td,
+#result_list tbody tr:hover th {
+  background: #eff8fb;
+}
+
+.form-row .help,
+p.help,
+.help {
+  color: #4a5d66;
+}
+
+.login #container {
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 35, 49, 0.18);
+  overflow: hidden;
+}
+
+.login #header {
+  padding-block: 18px;
+}
+
+.admin-site-note {
+  padding: 10px 16px;
+  color: #5b6d76;
+  font-size: 12px;
+}
