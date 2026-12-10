@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -83,16 +84,36 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 
 # Database ------------------------------------------------------------------
-DATABASE_URL = os.getenv("DATABASE_URL")
+# Neon (through the Vercel integration) provides DATABASE_URL and
+# DATABASE_URL_UNPOOLED. Use the pooled URL at runtime; the unpooled URL is a
+# safe fallback and can be used temporarily for schema migrations if needed.
+IS_VERCEL = os.getenv("VERCEL") == "1"
+DATABASE_URL = os.getenv("DATABASE_URL") or os.getenv("DATABASE_URL_UNPOOLED")
+
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
-            DATABASE_URL, conn_max_age=0, ssl_require=True
+            DATABASE_URL,
+            conn_max_age=int(
+                os.getenv("DB_CONN_MAX_AGE", "0" if IS_VERCEL else "60")
+            ),
+            conn_health_checks=True,
         )
     }
-elif os.getenv("VERCEL") == "1":
-    from django.core.exceptions import ImproperlyConfigured
-    raise ImproperlyConfigured("DATABASE_URL must be configured on Vercel.")
+    db_options = DATABASES["default"].setdefault("OPTIONS", {})
+    db_options.setdefault("sslmode", "require")
+    db_options.setdefault(
+        "connect_timeout", int(os.getenv("DB_CONNECT_TIMEOUT", "10"))
+    )
+    if IS_VERCEL and DATABASES["default"]["ENGINE"].endswith("sqlite3"):
+        raise ImproperlyConfigured(
+            "Vercel must use PostgreSQL. Remove the SQLite DATABASE_URL."
+        )
+elif IS_VERCEL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL is not configured on Vercel. Connect the Neon database "
+        "integration to this project, then redeploy."
+    )
 else:
     DB_ENGINE = os.getenv("DB_ENGINE", "django.db.backends.sqlite3")
     if DB_ENGINE == "django.db.backends.sqlite3":
@@ -112,6 +133,12 @@ else:
                 "HOST": os.getenv("DB_HOST", "localhost"),
                 "PORT": os.getenv("DB_PORT", "5432"),
                 "CONN_MAX_AGE": int(os.getenv("DB_CONN_MAX_AGE", "60")),
+                "OPTIONS": {
+                    "sslmode": os.getenv("DB_SSL_MODE", "prefer"),
+                    "connect_timeout": int(
+                        os.getenv("DB_CONNECT_TIMEOUT", "10")
+                    ),
+                },
             }
         }
 

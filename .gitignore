@@ -29,6 +29,9 @@ staticfiles/
 media/
 local_settings.py
 
+# Local database backups and exports (never commit data or password hashes)
+backups/
+
 # Test and coverage output
 .coverage
 .coverage.*

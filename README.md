@@ -42,7 +42,7 @@ fully functional Django admin.
 | Layer | Choice |
 | --- | --- |
 | Framework | Django 4.2.7 (server-rendered, no SPA framework) |
-| Database | SQLite by default; PostgreSQL-ready via environment variables |
+| Database | PostgreSQL/Neon in production; SQLite fallback for local development |
 | Front end | HTML5, custom CSS design system, vanilla JS, Bootstrap 5 utilities |
 | Icons & type | Lucide icons, local Manrope + DM Sans webfonts |
 | Static files | WhiteNoise with compressed manifest storage in production |
@@ -100,6 +100,42 @@ The seeder is idempotent — it updates records in place and can be run again
 safely. It creates 5 categories, 9 courses with modules and outcomes, 6 faculty
 members, 6 testimonials, sample enquiries, contact messages and the two demo
 users.
+
+---
+
+## Moving SQLite data to Neon/PostgreSQL
+
+The project includes safe, idempotent commands for moving the local SQLite data
+into the PostgreSQL database configured by `DATABASE_URL`. They copy rows and
+password hashes exactly, preserve primary keys where possible, update matching
+rows instead of creating duplicates, and reset PostgreSQL sequences afterwards.
+
+```bash
+# 1. Copy db.sqlite3 to backups/db-<timestamp>.sqlite3 (original is untouched)
+python manage.py backup_sqlite
+
+# 2. Export every SQLite table to backups/sqlite-export-<timestamp>.json
+python manage.py export_sqlite
+
+# 3. Apply the Django schema to PostgreSQL/Neon
+python manage.py migrate
+
+# 4. Preview the import; the transaction is rolled back automatically
+python manage.py import_sqlite --dry-run
+
+# 5. Import for real (safe to run again; matching rows are updated)
+python manage.py import_sqlite
+
+# 6. Compare counts, password hashes and relationships against SQLite
+python manage.py verify_database --compare-sqlite
+```
+
+> Backups and exports contain user password hashes. Keep `backups/` private; it
+> is already excluded by `.gitignore`. Never commit `.env`, backups or exports.
+
+If the Neon pooler rejects a schema operation, temporarily point
+`DATABASE_URL` at `DATABASE_URL_UNPOOLED` for the migration command, then switch
+back to the pooled URL for the application.
 
 ---
 
@@ -184,7 +220,11 @@ Copy `.env.example` to `.env` and adjust as needed.
 | `DJANGO_DEBUG` | `True` | Set to `False` in production |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` | Comma-separated |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | empty | Comma-separated full origins |
-| `DB_ENGINE` | `django.db.backends.sqlite3` | Use `django.db.backends.postgresql` for PostgreSQL |
+| `DATABASE_URL` | empty | Recommended PostgreSQL/Neon pooled connection URL |
+| `DATABASE_URL_UNPOOLED` | empty | Fallback Neon direct URL (schema operations) |
+| `DB_CONN_MAX_AGE` | `0` on Vercel, `60` locally | PostgreSQL connection reuse |
+| `DB_CONNECT_TIMEOUT` | `10` | PostgreSQL connection timeout in seconds |
+| `DB_ENGINE` | `django.db.backends.sqlite3` | Local SQLite fallback when `DATABASE_URL` is unset |
 | `DB_NAME` | `db.sqlite3` | SQLite path or PostgreSQL database name |
 | `DB_USER` / `DB_PASSWORD` | empty | PostgreSQL credentials |
 | `DB_HOST` / `DB_PORT` | `localhost` / `5432` | PostgreSQL connection |
@@ -240,7 +280,9 @@ states.
 
 1. Set `DJANGO_DEBUG=False` and a strong, unique `DJANGO_SECRET_KEY`.
 2. Configure `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS`.
-3. Move to PostgreSQL and set real database credentials.
+3. Connect Neon on Vercel and confirm both `DATABASE_URL` and
+   `DATABASE_URL_UNPOOLED` are available. The app refuses to fall back to
+   SQLite when `VERCEL=1`.
 4. Configure SMTP so enquiry/contact notifications reach the team.
 5. Run `python manage.py collectstatic --noinput` — WhiteNoise serves the
    hashed, compressed assets.
@@ -261,6 +303,10 @@ python manage.py test             # test suite
 python manage.py seed_demo        # reload demo content
 python manage.py createsuperuser  # create a real administrator
 python manage.py collectstatic    # build production static files
+python manage.py backup_sqlite    # timestamped SQLite backup
+python manage.py export_sqlite    # full SQLite JSON export
+python manage.py import_sqlite    # copy SQLite data into PostgreSQL
+python manage.py verify_database --compare-sqlite  # integrity report
 ```
 
 ---
