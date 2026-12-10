@@ -26,7 +26,6 @@ ENV/
 db.sqlite3
 db.sqlite3-journal
 staticfiles/
-media/
 local_settings.py
 
 # Local database backups and exports (never commit data or password hashes)
